@@ -1,0 +1,35 @@
+# Core dependencies
+langchain>=0.3.0
+langchain-openai>=0.1.0
+openai>=1.10.0,<2.0.0
+numpy>=2.1.0
+python-dotenv==1.0.0
+pydantic>=2.7.4
+typer[all]==0.9.0
+rich==13.7.0
+
+# Static analysis tools
+radon==6.0.1
+pylint==3.0.2
+bandit==1.7.5
+astroid==3.0.1
+
+# Code analysis
+lizard==1.17.10  # Complexity metrics
+
+# RAG + Vector store
+chromadb>=0.4.14
+sentence-transformers>=2.2.2
+
+# Testing
+pytest==7.4.3
+pytest-cov==4.1.0
+pytest-mock==3.12.0
+
+# Data handling
+pyyaml==6.0.1
+jsonschema==4.20.0
+
+# Utilities
+click==8.1.7
+colorama==0.4.6

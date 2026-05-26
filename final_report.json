@@ -1,0 +1,41 @@
+{
+  "project_path": "tests\\fixtures\\sample_good.py",
+  "generated_at": "2026-05-26T14:23:26.207388",
+  "file_reports": [
+    {
+      "file_path": "tests\\fixtures\\sample_good.py",
+      "issues": [
+        {
+          "file": "tests\\fixtures\\sample_good.py",
+          "line": 6,
+          "severity": "medium",
+          "category": "duplication",
+          "message": "Duplicate code block found at lines: L6, L7",
+          "rule": "duplicate-code",
+          "suggestion": "Extract the repeated block into a shared helper function.",
+          "refactored_code": ""
+        },
+        {
+          "file": "tests\\fixtures\\sample_good.py",
+          "line": 9,
+          "severity": "medium",
+          "category": "duplication",
+          "message": "Duplicate code block found at lines: L9, L10",
+          "rule": "duplicate-code",
+          "suggestion": "Extract the repeated block into a shared helper function.",
+          "refactored_code": ""
+        }
+      ],
+      "refactored_code": "\"\"\"\nSample good Python code \u2014 used as a test fixture.\n\"\"\"\nimport logging\nfrom typing import Optional\n\nlogger = logging.getLogger(__name__)\n\ndef check_empty(input_data: Optional[list or str], message: str):\n    if not input_data:\n        if isinstance(input_data, list):\n            logger.warning(message)\n            return None\n        elif isinstance(input_data, str):\n            raise ValueError(message)\n    return input_data\n\ndef calculate_average(numbers: list[float]) -> Optional[float]:\n    \"\"\"Calculate the average of a list of numbers.\n\n    Args:\n        numbers: A list of numeric values.\n\n    Returns:\n        The average, or None if the list is empty.\n    \"\"\"\n    numbers = check_empty(numbers, \"Received empty list for average calculation.\")\n    if numbers is None:\n        return None\n    return sum(numbers) / len(numbers)\n\ndef greet(name: str) -> str:\n    \"\"\"Return a greeting string for the given name.\"\"\"\n    name = check_empty(name.strip(), \"Name cannot be empty.\")\n    if name is None:\n        return None\n    return f\"Hello, {name}!\"",
+      "generated_tests": "import pytest\nfrom sample_good import calculate_average, greet\n\ndef test_calculate_average_happy_path():\n    assert calculate_average([1, 2, 3, 4, 5]) == 3\n\ndef test_calculate_average_empty_list():\n    assert calculate_average([]) is None\n\ndef test_calculate_average_single_value():\n    assert calculate_average([5]) == 5\n\ndef test_calculate_average_negative_values():\n    assert calculate_average([-1, -2, -3, -4, -5]) == -3\n\ndef test_calculate_average_mixed_values():\n    assert calculate_average([-1, 2, -3, 4, -5]) == -0.6\n\ndef test_greet_happy_path():\n    assert greet(\"John\") == \"Hello, John!\"\n\ndef test_greet_empty_string():\n    with pytest.raises(ValueError):\n        greet(\"\")\n\ndef test_greet_whitespace_string():\n    with pytest.raises(ValueError):\n        greet(\" \")\n\ndef test_greet_special_characters():\n    assert greet(\"@John#\") == \"Hello, @John#!\"\n\ndef test_greet_non_english_characters():\n    assert greet(\"J\u00f6hn\") == \"Hello, J\u00f6hn!\""
+    }
+  ],
+  "summary": {
+    "high": 0,
+    "medium": 2,
+    "low": 0,
+    "by_category": {
+      "duplication": 2
+    }
+  }
+}

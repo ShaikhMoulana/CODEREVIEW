@@ -1,0 +1,8 @@
+"""
+conftest.py — Ensures the project root is on sys.path for all tests.
+"""
+import sys
+from pathlib import Path
+
+# Add project root to sys.path so 'src' is importable
+sys.path.insert(0, str(Path(__file__).parent))

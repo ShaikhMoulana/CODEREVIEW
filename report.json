@@ -1,0 +1,261 @@
+{
+  "project_path": "tests\\fixtures",
+  "generated_at": "2026-05-26T13:29:33.958842",
+  "file_reports": [
+    {
+      "file_path": "tests\\fixtures\\__init__.py",
+      "issues": [],
+      "refactored_code": "",
+      "generated_tests": ""
+    },
+    {
+      "file_path": "tests\\fixtures\\sample_bad.java",
+      "issues": [],
+      "refactored_code": "",
+      "generated_tests": ""
+    },
+    {
+      "file_path": "tests\\fixtures\\sample_bad.py",
+      "issues": [
+        {
+          "file": "tests\\fixtures\\sample_bad.py",
+          "line": 9,
+          "severity": "medium",
+          "category": "complexity",
+          "message": "Function 'process' has cyclomatic complexity 8 (rank B). Consider breaking it into smaller functions.",
+          "rule": "CC>10",
+          "suggestion": "Refactor into smaller, focused functions.",
+          "refactored_code": ""
+        },
+        {
+          "file": "tests\\fixtures\\sample_bad.py",
+          "line": 45,
+          "severity": "medium",
+          "category": "error-handling",
+          "message": "Bare 'except:' clause catches all exceptions including SystemExit.",
+          "rule": "bare-except",
+          "suggestion": "Use 'except Exception as e:' or a more specific exception type.",
+          "refactored_code": ""
+        },
+        {
+          "file": "tests\\fixtures\\sample_bad.py",
+          "line": 9,
+          "severity": "medium",
+          "category": "style",
+          "message": "Unused argument 'data'",
+          "rule": "W0613",
+          "suggestion": "unused-argument",
+          "refactored_code": ""
+        },
+        {
+          "file": "tests\\fixtures\\sample_bad.py",
+          "line": 9,
+          "severity": "medium",
+          "category": "style",
+          "message": "Unused argument 'extra'",
+          "rule": "W0613",
+          "suggestion": "unused-argument",
+          "refactored_code": ""
+        },
+        {
+          "file": "tests\\fixtures\\sample_bad.py",
+          "line": 45,
+          "severity": "medium",
+          "category": "style",
+          "message": "No exception type(s) specified",
+          "rule": "W0702",
+          "suggestion": "bare-except",
+          "refactored_code": ""
+        },
+        {
+          "file": "tests\\fixtures\\sample_bad.py",
+          "line": 34,
+          "severity": "medium",
+          "category": "duplication",
+          "message": "Duplicate code block found at lines: L34, L35, L36",
+          "rule": "duplicate-code",
+          "suggestion": "Extract the repeated block into a shared helper function.",
+          "refactored_code": ""
+        },
+        {
+          "file": "tests\\fixtures\\sample_bad.py",
+          "line": 41,
+          "severity": "medium",
+          "category": "duplication",
+          "message": "Duplicate code block found at lines: L41, L42",
+          "rule": "duplicate-code",
+          "suggestion": "Extract the repeated block into a shared helper function.",
+          "refactored_code": ""
+        },
+        {
+          "file": "tests\\fixtures\\sample_bad.py",
+          "line": 9,
+          "severity": "low",
+          "category": "documentation",
+          "message": "'process' is missing a docstring.",
+          "rule": "missing-docstring",
+          "suggestion": "Add a descriptive docstring.",
+          "refactored_code": ""
+        },
+        {
+          "file": "tests\\fixtures\\sample_bad.py",
+          "line": 36,
+          "severity": "low",
+          "category": "documentation",
+          "message": "'run_cmd' is missing a docstring.",
+          "rule": "missing-docstring",
+          "suggestion": "Add a descriptive docstring.",
+          "refactored_code": ""
+        },
+        {
+          "file": "tests\\fixtures\\sample_bad.py",
+          "line": 42,
+          "severity": "low",
+          "category": "documentation",
+          "message": "'divide' is missing a docstring.",
+          "rule": "missing-docstring",
+          "suggestion": "Add a descriptive docstring.",
+          "refactored_code": ""
+        },
+        {
+          "file": "tests\\fixtures\\sample_bad.py",
+          "line": 15,
+          "severity": "low",
+          "category": "style",
+          "message": "Use of 'print()' found. Prefer structured logging.",
+          "rule": "no-print",
+          "suggestion": "Replace with 'logger.info()' or 'logger.debug()'.",
+          "refactored_code": ""
+        },
+        {
+          "file": "tests\\fixtures\\sample_bad.py",
+          "line": 18,
+          "severity": "low",
+          "category": "style",
+          "message": "Use of 'print()' found. Prefer structured logging.",
+          "rule": "no-print",
+          "suggestion": "Replace with 'logger.info()' or 'logger.debug()'.",
+          "refactored_code": ""
+        },
+        {
+          "file": "tests\\fixtures\\sample_bad.py",
+          "line": 21,
+          "severity": "low",
+          "category": "style",
+          "message": "Use of 'print()' found. Prefer structured logging.",
+          "rule": "no-print",
+          "suggestion": "Replace with 'logger.info()' or 'logger.debug()'.",
+          "refactored_code": ""
+        },
+        {
+          "file": "tests\\fixtures\\sample_bad.py",
+          "line": 9,
+          "severity": "low",
+          "category": "style",
+          "message": "Too many arguments (7/5)",
+          "rule": "R0913",
+          "suggestion": "too-many-arguments",
+          "refactored_code": ""
+        },
+        {
+          "file": "tests\\fixtures\\sample_bad.py",
+          "line": 10,
+          "severity": "low",
+          "category": "style",
+          "message": "Comparison 'flag == True' should be 'flag is True' if checking for the singleton value True, or 'flag' if testing for truthiness",
+          "rule": "C0121",
+          "suggestion": "singleton-comparison",
+          "refactored_code": ""
+        },
+        {
+          "file": "tests\\fixtures\\sample_bad.py",
+          "line": 42,
+          "severity": "low",
+          "category": "style",
+          "message": "Either all return statements in a function should return an expression, or none of them should.",
+          "rule": "R1710",
+          "suggestion": "inconsistent-return-statements",
+          "refactored_code": ""
+        }
+      ],
+      "refactored_code": "",
+      "generated_tests": ""
+    },
+    {
+      "file_path": "tests\\fixtures\\sample_complex.py",
+      "issues": [
+        {
+          "file": "tests\\fixtures\\sample_complex.py",
+          "line": 6,
+          "severity": "high",
+          "category": "complexity",
+          "message": "Function 'complex_router' has cyclomatic complexity 11 (rank C). Consider breaking it into smaller functions.",
+          "rule": "CC>10",
+          "suggestion": "Refactor into smaller, focused functions.",
+          "refactored_code": ""
+        },
+        {
+          "file": "tests\\fixtures\\sample_complex.py",
+          "line": 6,
+          "severity": "low",
+          "category": "style",
+          "message": "Too many arguments (6/5)",
+          "rule": "R0913",
+          "suggestion": "too-many-arguments",
+          "refactored_code": ""
+        },
+        {
+          "file": "tests\\fixtures\\sample_complex.py",
+          "line": 6,
+          "severity": "low",
+          "category": "style",
+          "message": "Too many branches (17/12)",
+          "rule": "R0912",
+          "suggestion": "too-many-branches",
+          "refactored_code": ""
+        }
+      ],
+      "refactored_code": "",
+      "generated_tests": ""
+    },
+    {
+      "file_path": "tests\\fixtures\\sample_good.py",
+      "issues": [
+        {
+          "file": "tests\\fixtures\\sample_good.py",
+          "line": 6,
+          "severity": "medium",
+          "category": "duplication",
+          "message": "Duplicate code block found at lines: L6, L7",
+          "rule": "duplicate-code",
+          "suggestion": "Extract the repeated block into a shared helper function.",
+          "refactored_code": ""
+        },
+        {
+          "file": "tests\\fixtures\\sample_good.py",
+          "line": 9,
+          "severity": "medium",
+          "category": "duplication",
+          "message": "Duplicate code block found at lines: L9, L10",
+          "rule": "duplicate-code",
+          "suggestion": "Extract the repeated block into a shared helper function.",
+          "refactored_code": ""
+        }
+      ],
+      "refactored_code": "",
+      "generated_tests": ""
+    }
+  ],
+  "summary": {
+    "high": 1,
+    "medium": 9,
+    "low": 11,
+    "by_category": {
+      "complexity": 2,
+      "error-handling": 1,
+      "style": 11,
+      "duplication": 4,
+      "documentation": 3
+    }
+  }
+}

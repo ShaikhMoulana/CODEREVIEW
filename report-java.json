@@ -1,0 +1,63 @@
+{
+  "project_path": "tests\\fixtures\\sample_bad.java",
+  "generated_at": "2026-05-26T13:55:12.750411",
+  "file_reports": [
+    {
+      "file_path": "tests\\fixtures\\sample_bad.java",
+      "issues": [
+        {
+          "file": "tests\\fixtures\\sample_bad.java",
+          "line": 4,
+          "severity": "high",
+          "category": "security",
+          "message": "Hardcoded password in source code",
+          "rule": "HardcodedPassword",
+          "suggestion": "Use environment variables or a secure password management solution to store passwords",
+          "refactored_code": ""
+        },
+        {
+          "file": "tests\\fixtures\\sample_bad.java",
+          "line": 18,
+          "severity": "high",
+          "category": "complexity",
+          "message": "High cyclomatic complexity in method 'complexMethod'",
+          "rule": "CyclomaticComplexity",
+          "suggestion": "Refactor the method to reduce complexity, such as by breaking it into smaller methods",
+          "refactored_code": ""
+        },
+        {
+          "file": "tests\\fixtures\\sample_bad.java",
+          "line": 12,
+          "severity": "medium",
+          "category": "style",
+          "message": "Catching raw Exception and ignoring it",
+          "rule": "CatchException",
+          "suggestion": "Catch specific exceptions and handle them appropriately",
+          "refactored_code": ""
+        },
+        {
+          "file": "tests\\fixtures\\sample_bad.java",
+          "line": 9,
+          "severity": "low",
+          "category": "style",
+          "message": "Unused variable 'x'",
+          "rule": "UnusedVariable",
+          "suggestion": "Remove unused variables to improve code readability",
+          "refactored_code": ""
+        }
+      ],
+      "refactored_code": "public class SampleBad {\n    \n    // Removed hardcoded password\n    private static final String PASSWORD = System.getenv(\"DB_PASSWORD\");\n\n    public static void main(String[] args) {\n        System.out.println(\"Connecting to database...\");\n        \n        try {\n            doSomethingDangerous();\n        } catch (Exception e) {\n            handleException(e);\n        }\n    }\n\n    public static void doSomethingDangerous() throws Exception {\n        throw new Exception(\"Error\");\n    }\n\n    public void handleException(Exception e) {\n        System.out.println(\"An error occurred: \" + e.getMessage());\n    }\n\n    public void complexMethod(int a, int b, int c) {\n        handlePositiveA(a, b, c);\n    }\n\n    private void handlePositiveA(int a, int b, int c) {\n        if (a > 0) {\n            handlePositiveB(b, c);\n        }\n    }\n\n    private void handlePositiveB(int b, int c) {\n        if (b > 0) {\n            printBasedOnC(c, \"A\", \"B\");\n        } else {\n            printBasedOnC(c, \"C\", \"D\");\n        }\n    }\n\n    private void printBasedOnC(int c, String ifPositive, String ifNegative) {\n        if (c > 0) {\n            System.out.println(ifPositive);\n        } else {\n            System.out.println(ifNegative);\n        }\n    }\n}",
+      "generated_tests": "import org.junit.Test;\nimport org.junit.Rule;\nimport org.junit.rules.ExpectedException;\nimport static org.junit.Assert.*;\n\npublic class SampleBadTest {\n    \n    @Rule\n    public ExpectedException exceptionRule = ExpectedException.none();\n    \n    @Test\n    public void testDoSomethingDangerous() {\n        exceptionRule.expect(Exception.class);\n        exceptionRule.expectMessage(\"Error\");\n        SampleBad.doSomethingDangerous();\n    }\n\n    @Test\n    public void testComplexMethodA() {\n        SampleBad sample = new SampleBad();\n        final ByteArrayOutputStream outContent = new ByteArrayOutputStream();\n        System.setOut(new PrintStream(outContent));\n        sample.complexMethod(1, 1, 1);\n        assertEquals(\"A\\n\", outContent.toString());\n    }\n\n    @Test\n    public void testComplexMethodB() {\n        SampleBad sample = new SampleBad();\n        final ByteArrayOutputStream outContent = new ByteArrayOutputStream();\n        System.setOut(new PrintStream(outContent));\n        sample.complexMethod(1, 1, -1);\n        assertEquals(\"B\\n\", outContent.toString());\n    }\n\n    @Test\n    public void testComplexMethodC() {\n        SampleBad sample = new SampleBad();\n        final ByteArrayOutputStream outContent = new ByteArrayOutputStream();\n        System.setOut(new PrintStream(outContent));\n        sample.complexMethod(1, -1, 1);\n        assertEquals(\"C\\n\", outContent.toString());\n    }\n\n    @Test\n    public void testComplexMethodD() {\n        SampleBad sample = new SampleBad();\n        final ByteArrayOutputStream outContent = new ByteArrayOutputStream();\n        System.setOut(new PrintStream(outContent));\n        sample.complexMethod(-1, -1, -1);\n        assertEquals(\"D\\n\", outContent.toString());\n    }\n}"
+    }
+  ],
+  "summary": {
+    "high": 2,
+    "medium": 1,
+    "low": 1,
+    "by_category": {
+      "security": 1,
+      "complexity": 1,
+      "style": 2
+    }
+  }
+}

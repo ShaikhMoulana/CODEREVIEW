@@ -1,0 +1,185 @@
+{
+  "project_path": "tests\\fixtures\\sample_bad.py",
+  "generated_at": "2026-05-26T13:53:33.062377",
+  "file_reports": [
+    {
+      "file_path": "tests\\fixtures\\sample_bad.py",
+      "issues": [
+        {
+          "file": "tests\\fixtures\\sample_bad.py",
+          "line": 9,
+          "severity": "medium",
+          "category": "complexity",
+          "message": "Function 'process' has cyclomatic complexity 8 (rank B). Consider breaking it into smaller functions.",
+          "rule": "CC>10",
+          "suggestion": "Refactor into smaller, focused functions.",
+          "refactored_code": ""
+        },
+        {
+          "file": "tests\\fixtures\\sample_bad.py",
+          "line": 45,
+          "severity": "medium",
+          "category": "error-handling",
+          "message": "Bare 'except:' clause catches all exceptions including SystemExit.",
+          "rule": "bare-except",
+          "suggestion": "Use 'except Exception as e:' or a more specific exception type.",
+          "refactored_code": ""
+        },
+        {
+          "file": "tests\\fixtures\\sample_bad.py",
+          "line": 9,
+          "severity": "medium",
+          "category": "style",
+          "message": "Unused argument 'data'",
+          "rule": "W0613",
+          "suggestion": "unused-argument",
+          "refactored_code": ""
+        },
+        {
+          "file": "tests\\fixtures\\sample_bad.py",
+          "line": 9,
+          "severity": "medium",
+          "category": "style",
+          "message": "Unused argument 'extra'",
+          "rule": "W0613",
+          "suggestion": "unused-argument",
+          "refactored_code": ""
+        },
+        {
+          "file": "tests\\fixtures\\sample_bad.py",
+          "line": 45,
+          "severity": "medium",
+          "category": "style",
+          "message": "No exception type(s) specified",
+          "rule": "W0702",
+          "suggestion": "bare-except",
+          "refactored_code": ""
+        },
+        {
+          "file": "tests\\fixtures\\sample_bad.py",
+          "line": 34,
+          "severity": "medium",
+          "category": "duplication",
+          "message": "Duplicate code block found at lines: L34, L35, L36",
+          "rule": "duplicate-code",
+          "suggestion": "Extract the repeated block into a shared helper function.",
+          "refactored_code": ""
+        },
+        {
+          "file": "tests\\fixtures\\sample_bad.py",
+          "line": 41,
+          "severity": "medium",
+          "category": "duplication",
+          "message": "Duplicate code block found at lines: L41, L42",
+          "rule": "duplicate-code",
+          "suggestion": "Extract the repeated block into a shared helper function.",
+          "refactored_code": ""
+        },
+        {
+          "file": "tests\\fixtures\\sample_bad.py",
+          "line": 9,
+          "severity": "low",
+          "category": "documentation",
+          "message": "'process' is missing a docstring.",
+          "rule": "missing-docstring",
+          "suggestion": "Add a descriptive docstring.",
+          "refactored_code": ""
+        },
+        {
+          "file": "tests\\fixtures\\sample_bad.py",
+          "line": 36,
+          "severity": "low",
+          "category": "documentation",
+          "message": "'run_cmd' is missing a docstring.",
+          "rule": "missing-docstring",
+          "suggestion": "Add a descriptive docstring.",
+          "refactored_code": ""
+        },
+        {
+          "file": "tests\\fixtures\\sample_bad.py",
+          "line": 42,
+          "severity": "low",
+          "category": "documentation",
+          "message": "'divide' is missing a docstring.",
+          "rule": "missing-docstring",
+          "suggestion": "Add a descriptive docstring.",
+          "refactored_code": ""
+        },
+        {
+          "file": "tests\\fixtures\\sample_bad.py",
+          "line": 15,
+          "severity": "low",
+          "category": "style",
+          "message": "Use of 'print()' found. Prefer structured logging.",
+          "rule": "no-print",
+          "suggestion": "Replace with 'logger.info()' or 'logger.debug()'.",
+          "refactored_code": ""
+        },
+        {
+          "file": "tests\\fixtures\\sample_bad.py",
+          "line": 18,
+          "severity": "low",
+          "category": "style",
+          "message": "Use of 'print()' found. Prefer structured logging.",
+          "rule": "no-print",
+          "suggestion": "Replace with 'logger.info()' or 'logger.debug()'.",
+          "refactored_code": ""
+        },
+        {
+          "file": "tests\\fixtures\\sample_bad.py",
+          "line": 21,
+          "severity": "low",
+          "category": "style",
+          "message": "Use of 'print()' found. Prefer structured logging.",
+          "rule": "no-print",
+          "suggestion": "Replace with 'logger.info()' or 'logger.debug()'.",
+          "refactored_code": ""
+        },
+        {
+          "file": "tests\\fixtures\\sample_bad.py",
+          "line": 9,
+          "severity": "low",
+          "category": "style",
+          "message": "Too many arguments (7/5)",
+          "rule": "R0913",
+          "suggestion": "too-many-arguments",
+          "refactored_code": ""
+        },
+        {
+          "file": "tests\\fixtures\\sample_bad.py",
+          "line": 10,
+          "severity": "low",
+          "category": "style",
+          "message": "Comparison 'flag == True' should be 'flag is True' if checking for the singleton value True, or 'flag' if testing for truthiness",
+          "rule": "C0121",
+          "suggestion": "singleton-comparison",
+          "refactored_code": ""
+        },
+        {
+          "file": "tests\\fixtures\\sample_bad.py",
+          "line": 42,
+          "severity": "low",
+          "category": "style",
+          "message": "Either all return statements in a function should return an expression, or none of them should.",
+          "rule": "R1710",
+          "suggestion": "inconsistent-return-statements",
+          "refactored_code": ""
+        }
+      ],
+      "refactored_code": "\"\"\"\nSample Python code.\n\"\"\"\nimport os\nimport subprocess\n\ndef process(flag, x, y, z, mode):\n    \"\"\"\n    Process the given parameters based on the mode.\n    \"\"\"\n    if not flag or x <= 0 or y <= 0 or z <= 0:\n        return None\n    return calculate_result(x, y, z, mode)\n\n\ndef calculate_result(x, y, z, mode):\n    \"\"\"\n    Calculate the result based on the mode.\n    \"\"\"\n    if mode == \"a\":\n        print(\"mode a\")\n        result = x + y + z\n    elif mode == \"b\":\n        print(\"mode b\")\n        result = x * y * z\n    elif mode == \"c\":\n        print(\"mode c\")\n        result = x - y - z\n    else:\n        result = 0\n    return result\n\n\ndef run_cmd(user_input):\n    \"\"\"\n    Run the command from user input.\n    \"\"\"\n    # Security issue: shell injection\n    subprocess.call(user_input, shell=True)\n\n\ndef divide(a, b):\n    \"\"\"\n    Divide a by b.\n    \"\"\"\n    try:\n        return a / b\n    except Exception as e:\n        print(f\"An error occurred: {e}\")\n        return None\n\n\nPASSWORD = \"hardcoded_password_123\"  # hardcoded secret",
+      "generated_tests": "import pytest\nfrom unittest.mock import patch\nfrom tests.fixtures import sample_bad\n\ndef test_process():\n    assert sample_bad.process(False, 1, 2, 3, 'a', None) is None\n    assert sample_bad.process(True, -1, 2, 3, 'a', None) == -3\n    assert sample_bad.process(True, 1, -2, 3, 'a', None) == -2\n    assert sample_bad.process(True, 1, 2, -3, 'a', None) == -1\n    assert sample_bad.process(True, 1, 2, 3, 'a', None) == 6\n    assert sample_bad.process(True, 1, 2, 3, 'b', None) == 6\n    assert sample_bad.process(True, 1, 2, 3, 'c', None) == -4\n    assert sample_bad.process(True, 1, 2, 3, 'd', None) == 0\n\n@patch('os.system')\n@patch('subprocess.call')\ndef test_run_cmd(mock_subprocess_call, mock_os_system):\n    sample_bad.run_cmd('test')\n    mock_os_system.assert_called_once_with('echo test')\n    mock_subprocess_call.assert_called_once_with('test', shell=True)\n\ndef test_divide():\n    assert sample_bad.divide(4, 2) == 2\n    assert sample_bad.divide(4, 0) is None\n    with pytest.raises(TypeError):\n        sample_bad.divide('4', '2')\n\ndef test_password():\n    assert sample_bad.PASSWORD == \"hardcoded_password_123\""
+    }
+  ],
+  "summary": {
+    "high": 0,
+    "medium": 7,
+    "low": 9,
+    "by_category": {
+      "complexity": 1,
+      "error-handling": 1,
+      "style": 9,
+      "duplication": 2,
+      "documentation": 3
+    }
+  }
+}
